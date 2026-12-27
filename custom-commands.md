@@ -62,11 +62,11 @@ on join:
     reply(f"welcome {mention(caller)}!")
 
 on vote:
-    if text == "pizza":
-        emit("pizza time", name(caller))
+    if text == "yes":
+        emit("time for lunch", name(caller))
 
-on_event "pizza time":
-    reply(f"{text} wants pizza")
+on_event "time for lunch":
+    reply(f"{text} wants pizza for lunch")
 ```
 
 `emit(event, text)` sets off every `on_event` with that name, in any script in the group. At most 3 of them can go off from one message, so scripts can't keep setting each other off forever. `react` and `run` don't work in join, leave and vote blocks, since those don't have a message. If a lot of people join at once, only the first 3 get one.
@@ -96,10 +96,10 @@ Put `-community` at the very end of `!cmd add`, `!cmd import` or `!cmd pack add`
 cmd rules:
     reply("*Group rules*
 1. be nice
-2. no spam")
+2. no spammy")
 ```
 
-It doesn't work in groups with `communitywide` off, and scripts with schedules can't be shared this way. There's no limit on how many scripts a group or community can have.
+It doesn't work in groups with `communitywide` off, and scripts with schedules can't be shared this way. A group can have 30 scripts, and a community can have another 30.
 
 ## Export and import
 
@@ -111,14 +111,14 @@ A pack is a bunch of commands in one go. `!cmd bundle` is the same thing as `!cm
 
 - `!cmd packs` lists the ones the bot comes with.
 - `!cmd pack add <name or token>` adds everything in a pack. If the group already has a command with the same name, the bot keeps yours, skips that one and tells you which.
-- `!cmd pack remove <name>` takes it all out again, from the whole community too if it was shared there.
+- `!cmd pack remove <name>` removes the pack, from the whole community too if it was shared there.
 - `!cmd pack make <name> <command> [more commands]` puts a bunch of your own commands in one token, like `!cmd pack make fun greet cookie`. You get a message to paste into another group. Only commands you saved yourself can go in.
 
 Only group admins and trusted users can add and remove packs. `!cmd list` shows which commands came from one.
 
 ### The examples pack
 
-`!cmd pack add examples` adds one short command for each of the things people ask about the most. They all start with `ex_`, so they don't get in the way of yours. Use `!cmd source ex_poll` to see how one is made and `!cmd test ex_poll` to try it without sending anything. Take them out with `!cmd pack remove examples` when you're done.
+`!cmd pack add examples` adds one short command for each of the things people ask about the most. They all start with `ex_`, so they don't get in the way of yours. Use `!cmd source ex_poll` to see how one is made and `!cmd test ex_poll` to try it without sending anything. They count towards the 30 scripts a group can have, so take them out with `!cmd pack remove examples` when you're done.
 
 - Basics: `ex_reply`, `ex_react`, `ex_edit`, `ex_dm`, `ex_multiline`, `ex_args`, `ex_tags`
 - Triggers: `ex_on`, `ex_access`
@@ -202,11 +202,11 @@ Anything about a person uses the caller unless you put someone else in. Inputs a
 
 | Function | What it does | Example |
 |---|---|---|
-| `add_tag(user, tag)` | gives someone a tag | `add_tag(caller, "Knight")` |
-| `remove_tag(user, tag)` | takes a tag away | `remove_tag(caller, "Knight")` |
-| `has_tag(user, tag)` | True if they have it | `reply(has_tag(caller, "Knight"))` |
+| `add_tag(user, tag)` | gives someone a tag | `add_tag(caller, "A")` |
+| `remove_tag(user, tag)` | takes a tag away | `remove_tag(caller, "A")` |
+| `has_tag(user, tag)` | True if they have it | `reply(has_tag(caller, "A"))` |
 | `tags(user)` | all of their tags | `reply(tags(caller))` |
-| `tagged(tag)` | everyone with that tag | `reply(tagged("Knight"))` |
+| `tagged(tag)` | everyone with that tag | `reply(tagged("A"))` |
 
 Tags are only labels for the group, so they never make anyone an admin or trusted.
 
