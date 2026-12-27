@@ -99,7 +99,7 @@ cmd rules:
 2. no spammy")
 ```
 
-It doesn't work in groups with `communitywide` off, and scripts with schedules can't be shared this way. A group can have 30 scripts, and a community can have another 30.
+It doesn't work in groups with `communitywide` off, and scripts with schedules can't be shared this way. There's no limit on how many scripts a group or community can have.
 
 ## Export and import
 
@@ -118,7 +118,7 @@ Only group admins and trusted users can add and remove packs. `!cmd list` shows 
 
 ### The examples pack
 
-`!cmd pack add examples` adds one short command for each of the things people ask about the most. They all start with `ex_`, so they don't get in the way of yours. Use `!cmd source ex_poll` to see how one is made and `!cmd test ex_poll` to try it without sending anything. They count towards the 30 scripts a group can have, so take them out with `!cmd pack remove examples` when you're done.
+`!cmd pack add examples` adds one short command for each of the things people ask about the most. They all start with `ex_`, so they don't get in the way of yours. Use `!cmd source ex_poll` to see how one is made and `!cmd test ex_poll` to try it without sending anything. Take them out with `!cmd pack remove examples` when you're done.
 
 - Basics: `ex_reply`, `ex_react`, `ex_edit`, `ex_dm`, `ex_multiline`, `ex_args`, `ex_tags`
 - Triggers: `ex_on`, `ex_access`
