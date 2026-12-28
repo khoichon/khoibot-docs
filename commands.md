@@ -176,6 +176,12 @@ Looks up someone's profile picture from their number.
 
 Shows your phone number, your LID and the group ID.
 
+### Custom commands
+
+- **!cmd**
+
+Makes your own commands and keyword replies for the group. It only works if a trusted user turned it on, and everything it can do is on the [custom commands page](custom-commands). `!cmd help` shows how to start.
+
 ### Web commands
 
 These only work if the bot owner/hoster turned them on.

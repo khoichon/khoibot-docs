@@ -14,6 +14,8 @@ You might be interested in these:
 
 [Moderation commands](commands#moderation-commands)
 
+[Custom commands](custom-commands)
+
 This is my first time writing documentation, sorry if it is a little messy!
 
 Maxwell here, this is ALSO my first time writing documentation, sorry too if its worse than Khoi's!
